@@ -1,0 +1,182 @@
+/* ========== 全局主题变量 ========== */
+:root {
+  --sy-zhuzi: #1f2d3d;
+  --sy-cizi: #6b7785;
+  --sy-zhuse: #007aff;
+  --sy-biankuang: rgba(60, 60, 67, 0.08);
+  --sy-cebianlan-boli: linear-gradient(180deg, #14283e 0%, #1c3350 100%);
+  --sy-tanxing-quxian: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+/* ========== 基础重置 ========== */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei',
+    'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  color: var(--sy-zhuzi);
+  background-color: #f3f8f4;
+  background-image: radial-gradient(1100px 520px at 6% -12%, rgba(86, 196, 122, 0.18), transparent 62%),
+    radial-gradient(900px 460px at 100% 0%, rgba(96, 165, 250, 0.12), transparent 60%),
+    linear-gradient(180deg, #f7fbf7 0%, #eef4f9 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== 页面骨架工具类 ========== */
+.sy-yemian {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 100%;
+}
+
+.sy-yemiantoubu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sy-yemianbiaoti {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--sy-zhuzi);
+}
+
+.sy-jianju-shang {
+  margin-top: 4px;
+}
+
+.sy-jianju-xia {
+  margin-bottom: 4px;
+}
+
+/* ========== 卡片与区块标题 ========== */
+.el-card.sy-kapian {
+  border-radius: 14px;
+  border: 1px solid var(--sy-biankuang);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(160%) blur(6px);
+}
+
+.el-card.sy-kapian > .el-card__header {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(60, 60, 67, 0.06);
+  background-color: transparent;
+}
+
+.sy-kapian-man {
+  flex: 1;
+}
+
+.sy-mokuaitoubu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sy-mokuaibiaoti {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sy-zhuzi);
+}
+
+.sy-biaoge-man {
+  width: 100%;
+}
+
+/* ========== 等宽字体（哈希 / 时间 / 数字） ========== */
+.sy-shuzidenkuan {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Courier New', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.sy-dengkuan {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, 'Courier New', monospace;
+  word-break: break-all;
+}
+
+/* ========== 交互与状态指示灯 ========== */
+.sy-cursor {
+  cursor: pointer;
+}
+
+@keyframes sy-maichong-donghua {
+  0% {
+    box-shadow: 0 0 0 0 currentColor;
+    opacity: 1;
+  }
+  70% {
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0);
+    opacity: 0.72;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    opacity: 1;
+  }
+}
+
+.sy-maichong-lu {
+  animation: sy-maichong-donghua 1.8s ease-out infinite;
+  color: rgba(40, 205, 65, 0.55);
+}
+
+.sy-maichong-hong {
+  animation: sy-maichong-donghua 1.4s ease-out infinite;
+  color: rgba(255, 59, 48, 0.55);
+}
+
+/* ========== 路由切换过渡 ========== */
+.sy-yemianqiehuan-enter-active,
+.sy-yemianqiehuan-leave-active {
+  transition: opacity 0.22s ease, transform 0.22s var(--sy-tanxing-quxian);
+}
+
+.sy-yemianqiehuan-enter-from {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.sy-yemianqiehuan-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* ========== Element Plus 细节统一 ========== */
+.el-alert {
+  border-radius: 10px;
+}
+
+.el-table {
+  --el-table-border-color: rgba(60, 60, 67, 0.08);
+  --el-table-header-bg-color: rgba(242, 246, 250, 0.9);
+  font-size: 13px;
+}
+
+.el-table th.el-table__cell {
+  font-weight: 600;
+  color: #45505f;
+}
+
+.el-button {
+  border-radius: 8px;
+}

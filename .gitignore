@@ -1,0 +1,29 @@
+# 依赖目录
+node_modules/
+
+# 构建产物
+dist/
+dist-ssr/
+
+# 日志
+*.log
+npm-debug.log*
+
+# 私钥与本地密钥（含 Ed25519 私钥，禁止入库）
+backend/keys/
+
+# 上传的电子单证原件
+backend/uploads/
+
+# 区块链运行时账本（可通过挖矿重新生成）
+blockchain/data/chain-*.json
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 环境变量
+.env
+.env.local
